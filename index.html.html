@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЯДиректПро — Роман | Яндекс Директ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span>Я</span>
+        <span>Директ</span>
+        <span>Про</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">Обо мне</a>
+        <a href="#how">Как работаю</a>
+        <a href="#cases">Кейсы</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#faq">FAQ</a>
+        <a href="#write-roman" class="nav-cta">Написать Роману</a>
+      </nav>
+      <button class="burger" id="burger">☰</button>
+    </div>
+  </header>
+
+  <!-- PARTICLES BACKGROUND CANVAS -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- HERO SECTION with FIRE CHARACTER -->
+  <section class="hero" id="hero">
+    <div class="hero-container">
+      <div class="hero-text reveal-up">
+        <span class="speciality">Специалист по Яндекс Директ</span>
+        <h1>Настраиваю Яндекс Директ так,<br><span class="orange">чтобы заявки шли</span>,<br>а бюджет не сливался</h1>
+        <p class="hero-desc">Меня зовут Роман. Я не просто настраиваю рекламу — я делаю так, чтобы каждый рубль возвращался с прибылью. <strong>Без слива. Без «ну подождите ещё немного».</strong></p>
+        
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num" data-target="5">0</div>
+            <div class="stat-label">лет<br>в Яндекс Директ</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-target="87">0</div>
+            <div class="stat-label">млн ₽<br>под управлением</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-target="143">0</div>
+            <div class="stat-label">проекта<br>запущено</div>
+          </div>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="#write-roman" class="btn btn-primary">🔥 Хочу клиентов — не клики</a>
+          <a href="#cases" class="btn btn-secondary">Смотреть кейсы</a>
+        </div>
+      </div>
+
+      <!-- FIRE CHARACTER CANVAS -->
+      <div class="hero-visual reveal-right">
+        <canvas id="fire-character-canvas" width="400" height="600"></canvas>
+      </div>
+    </div>
+
+    <!-- FLAME TRAILS (спускаются при скроле) -->
+    <div id="flame-trails" class="flame-trails">
+      <svg viewBox="0 0 200 800" class="flame-svg">
+        <defs>
+          <linearGradient id="flameGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#FF8C00;stop-opacity:0.8" />
+            <stop offset="100%" style="stop-color:#FF5C00;stop-opacity:0" />
+          </linearGradient>
+        </defs>
+        <!-- Язык пламени 1 -->
+        <path class="flame-path" d="M 40 0 Q 30 80 45 200 Q 55 280 35 400 Q 25 500 60 800" fill="none" stroke="url(#flameGrad1)" stroke-width="12" stroke-linecap="round"/>
+        <!-- Язык пламени 2 -->
+        <path class="flame-path" d="M 100 0 Q 110 100 85 240 Q 75 320 100 450 Q 110 550 95 800" fill="none" stroke="url(#flameGrad1)" stroke-width="10" stroke-linecap="round"/>
+        <!-- Язык пламени 3 -->
+        <path class="flame-path" d="M 160 0 Q 170 60 145 180 Q 135 260 160 380 Q 170 480 140 800" fill="none" stroke="url(#flameGrad1)" stroke-width="11" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="scroll-indicator">↓ Scroll ↓</div>
+  </section>
+
+  <!-- PROBLEMS SECTION (открываются огнём) -->
+  <section id="problems" class="section">
+    <div class="container">
+      <h2 class="section-title reveal-up">Узнаёете себя?</h2>
+      <h3 class="section-subtitle reveal-up">Почему реклама не работает</h3>
+
+      <div class="problems-grid">
+        <!-- Problem 1 -->
+        <div class="problem-card reveal-up fire-card">
+          <h4>Деньги вложил — клиентов нет</h4>
+          <p>Бюджет улетает, а звонков ноль. Директ «работает», но непонятно на кого.</p>
+          <div class="fire-indicator"></div>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="problem-card reveal-up fire-card">
+          <h4>Прошлый специалист пропал</h4>
+          <p>Настроил, взял оплату и исчез. А реклама до сих пор сливает бюджет.</p>
+          <div class="fire-indicator"></div>
+        </div>
+
+        <!-- Problem 3 -->
+        <div class="problem-card reveal-up fire-card">
+          <h4>Сам пытался — стало хуже</h4>
+          <p>Яндекс.Директ выглядит как кабина самолёта. Нажал не туда — минус 50 000 ₽.</p>
+          <div class="fire-indicator"></div>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="problem-card reveal-up fire-card">
+          <h4>Конкуренты везде, а меня нет</h4>
+          <p>Забиваешь свою нишу — первые три строчки занимают другие. Вас просто не видно.</p>
+          <div class="fire-indicator"></div>
+        </div>
+      </div>
+
+      <p class="problems-footer reveal-up">Если хоть один пункт — про вас, значит вы попали куда надо.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <h2 class="section-title reveal-up">Кто такой Роман</h2>
+      <h3 class="section-subtitle reveal-up">Почему мне можно доверять бюджет</h3>
+
+      <div class="about-content reveal-up">
+        <p>Я не агентство с 50 менеджерами, которые ведят 300 клиентов одновременно и не помнят как вас зовут.</p>
+        <p><strong>Я один человек — и это моё преимущество.</strong></p>
+        <p>Когда вы работаете со мной, я лично захожу в ваш рекламный кабинет каждый день. Лично смотрю на цифры. Лично думаю над тем, почему объявление не кликают.</p>
+        <p>За 5 лет в Директе я прошёл всё: сливал чужие бюджеты по незнанию — да, было дело, скрывать не буду. Учился на своих ошибках. И теперь знаю где обычно «течёт» и как это починить быстро.</p>
+
+        <div class="about-badges">
+          <span class="badge">✅ Сертифицированный специалист Яндекс</span>
+          <span class="badge">CTR <strong>↑ 6x</strong></span>
+          <span class="badge">CPA <strong>↓ 3.5x</strong></span>
+          <span class="badge">ROI <strong>↑ 240%</strong></span>
+        </div>
+
+        <a href="#write-roman" class="btn btn-primary">Обсудить проект</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW I WORK SECTION -->
+  <section id="how" class="section">
+    <div class="container">
+      <h2 class="section-title reveal-up">Процесс</h2>
+      <h3 class="section-subtitle reveal-up">Без воды — просто что происходит после вашего звонка</h3>
+
+      <div id="timeline-line" class="timeline-line"></div>
+
+      <div class="how-grid">
+        <div class="how-step reveal-up">
+          <div class="step-number">01</div>
+          <h4>Разбор</h4>
+          <p class="step-meta">Бесплатно</p>
+          <p>Смотрю что у вас сейчас. Если есть реклама — нахожу где деньги уходят в никуда. Говорю честно: можно спасить или лучше запустить заново.</p>
+        </div>
+
+        <div class="how-step reveal-up">
+          <div class="step-number">02</div>
+          <h4>Стратегия</h4>
+          <p class="step-meta">План атаки</p>
+          <p>Не просто «запущу объявления». Разбираемся: кто ваш клиент, что он ищет, как принимает решение. Только потом — настройка.</p>
+        </div>
+
+        <div class="how-step reveal-up">
+          <div class="step-number">03</div>
+          <h4>Запуск</h4>
+          <p class="step-meta">Боевая готовность</p>
+          <p>Собираю кампании, пишу объявления, настраиваю аналитику. Вы видите всё — никаких закрытых кабинетов.</p>
+        </div>
+
+        <div class="how-step reveal-up">
+          <div class="step-number">04</div>
+          <h4>Ведение</h4>
+          <p class="step-meta">Постоянный контроль</p>
+          <p>Каждую неделю отчёт. Не простыня цифр, а нормальный текст: что сделал, что изменил, что планирую. Как будто отчитываюсь перед партнёром.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES SECTION -->
+  <section id="cases" class="section cases-section">
+    <div class="container">
+      <h2 class="section-title reveal-up">Результаты</h2>
+      <h3 class="section-subtitle reveal-up">Не слова — цифры</h3>
+
+      <div class="cases-grid">
+        <!-- Case 1 -->
+        <div class="case-card reveal-up">
+          <div class="case-front">
+            <h4>🏗️ Строительная компания</h4>
+            <p class="case-type">Каркасные дома под ключ</p>
+            <div class="case-metric big-metric">
+              <span class="label">Заявка была</span>
+              <span class="value">6 200 ₽</span>
+              <span class="arrow">→</span>
+              <span class="value new">890 ₽</span>
+              <span class="label">Заявка стала</span>
+            </div>
+            <p class="hover-hint">Наведите для деталей</p>
+          </div>
+          <div class="case-back">
+            <h4>🏗️ Строительство домов</h4>
+            <div class="metrics-list">
+              <div class="metric">
+                <span class="mname">Цена клика</span>
+                <span class="mvalue">180 ₽ → 47 ₽</span>
+              </div>
+              <div class="metric">
+                <span class="mname">Заявок/мес</span>
+                <span class="mvalue">3 шт → 34 шт</span>
+              </div>
+              <div class="metric">
+                <span class="mname">Стоимость заявки</span>
+                <span class="mvalue">6 200 ₽ → 890 ₽</span>
+              </div>
+              <div class="metric">
+                <span class="mname">Срок</span>
+                <span class="mvalue">6 недель</span>
+              </div>
+            </div>
+            <p>Клиент пришёл с фразой «Директ не работает». Оказалось — работает, просто был настроен на нецелевую аудиторию. Переписали объявления, почистили ключи. Результат говорит сам за себя.</p>
+            <p class="market-note">Рынок в нише: 4 000–7 000 ₽/заявка</p>
+          </div>
+        </div>
+
+        <!-- Case 2 -->
+        <div class="case-card reveal-up">
+          <div class="case-front">
+            <h4>🦷 Стоматология</h4>
+            <p class="case-type">Имплантация и отбеливание</p>
+            <div class="case-metric big-metric">
+              <span class="label">Заявка была</span>
+              <span class="value">10 000 ₽</span>
+              <span class="arrow">→</span>
+              <span class="value new">1 460 ₽</span>
+              <span class="label">Заявка стала</span>
+            </div>
+            <p class="hover-hint">Наведите для деталей</p>
+          </div>
+          <div class="case-back">
+            <h4>🦷 Стоматология</h4>
+            <div class="metrics-list">
+              <div class="metric">
+                <span class="mname">CTR</span>
+                <span class="mvalue">1.2% → 7.4%</span>
+              </div>
+              <div class="metric">
+                <span class="mname">Бюджет/мес</span>
+                <span class="mvalue">80 000 ₽ → 60 000 ₽</span>
+              </div>
+              <div class="metric">
+                <span class="mname">Звонков/мес</span>
+                <span class="mvalue">8 шт → 41 шт</span>
+              </div>
+              <div class="metric">
+                <span class="mname">Срок</span>
+                <span class="mvalue">1 месяц</span>
+              </div>
+            </div>
+            <p>Бюджет был больше — звонков меньше. Урезали бюджет, перераспределили на рабочие кампании. Заявок стало в 5 раз больше, а тратить стали меньше.</p>
+            <p class="market-note">Рынок в нише: 1 500–3 000 ₽/заявка</p>
+          </div>
+        </div>
+
+        <!-- Case 3 -->
+        <div class="case-card reveal-up">
+          <div class="case-front">
+            <h4>🛒 Интернет-магазин</h4>
+            <p class="case-type">Товары для дома</p>
+            <div class="case-metric big-metric">
+              <span class="label">Заявка была</span>
+              <span class="value">2 100 ₽</span>
+              <span class="arrow">→</span>
+              <span class="value new">590 ₽</span>
+              <span class="label">Заявка стала</span>
+            </div>
+            <p class="hover-hint">Наведите для деталей</p>
+          </div>
+          <div class="case-back">
+            <h4>🛒 Ecommerce</h4>
+            <div class="metrics-list">
+              <div class="metric">
+                <span class="mname">ДРР</span>
+                <span class="mvalue">68% → 19%</span>
+              </div>
+              <div class="metric">
+                <span class="mname">Стоимость заказа</span>
+                <span class="mvalue">2 100 ₽ → 590 ₽</span>
+              </div>
+              <div class="metric">
+                <span class="mname">Заказов/мес</span>
+                <span class="mvalue">22 шт → 79 шт</span>
+              </div>
+              <div class="metric">
+                <span class="mname">Срок</span>
+                <span class="mvalue">2 месяца</span>
+              </div>
+            </div>
+            <p>Реклама съедала больше половины выручки — это не реклама, это чёрная дыра. Пересобрали всё с нуля: товарные кампании, ретаргетинг, смарт-баннеры. ДРР упал в 3.5 раза.</p>
+            <p class="market-note">Рынок в нише: 800–1 500 ₽/заявка</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING SECTION -->
+  <section id="pricing" class="section pricing-section">
+    <div class="container">
+      <h2 class="section-title reveal-up">Стоимость</h2>
+      <h3 class="section-subtitle reveal-up">Сколько стоит нормальная реклама</h3>
+      <p class="pricing-intro reveal-up">Спойлер: дешевле, чем сливать бюджет самому</p>
+
+      <div class="pricing-grid">
+        <!-- Plan 1 -->
+        <div class="pricing-card reveal-up">
+          <h4>🔹 Старт</h4>
+          <p class="plan-desc">Для тех, кто хочет протестировать нишу или только заходит в рекламу</p>
+          <div class="price">от <strong>15 000 ₽</strong></div>
+          <p class="price-note">+ бюджет от 50 000 ₽/мес → напрямую в Яндекс</p>
+
+          <ul class="plan-list">
+            <li>✅ Настройка одной рекламной кампании</li>
+            <li>✅ Подбор ключевых слов и минус-слов</li>
+            <li>✅ Написание объявлений</li>
+            <li>✅ Базовая аналитика</li>
+            <li>✅ Отчёт раз в месяц</li>
+            <li>✅ Связь по вопросам в рабочее время</li>
+          </ul>
+
+          <a href="#write-roman" class="btn btn-secondary">Выбрать Старт</a>
+        </div>
+
+        <!-- Plan 2 (Featured) -->
+        <div class="pricing-card featured reveal-up">
+          <span class="featured-badge">Рекомендую</span>
+          <h4>🔥 Про</h4>
+          <p class="plan-desc">Для тех, кто хочет реально расти, а не просто «запустить рекламу»</p>
+          <div class="price">от <strong>30 000 ₽</strong></div>
+          <p class="price-note">+ бюджет от 100 000 ₽/мес → напрямую в Яндекс</p>
+
+          <ul class="plan-list">
+            <li>✅ Полная настройка всех нужных кампаний</li>
+            <li>✅ Постоянное ведение и оптимизация</li>
+            <li>✅ Еженедельные отчёты — без птичьего языка</li>
+            <li>✅ А/Б тесты объявлений</li>
+            <li>✅ Ретаргетинг и смарт-баннеры</li>
+            <li>✅ Прямой контакт со мной — отвечаю быстро</li>
+          </ul>
+
+          <a href="#write-roman" class="btn btn-primary">Выбрать Про</a>
+        </div>
+      </div>
+
+      <p class="pricing-disclaimer reveal-up">⚠️ Рекламный бюджет уходит напрямую в Яндекс — через вас или выставляю счёт напрямую. Я к этим деньгам не прикасаюсь. Никогда.</p>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section id="faq" class="section faq-section">
+    <div class="container">
+      <h2 class="section-title reveal-up">Вопросы</h2>
+      <h3 class="section-subtitle reveal-up">Вопросы которые обычно стесняются задать</h3>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>А вдруг вы тоже возьмёте деньги и пропадёте?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Понимаю откуда вопрос. Поэтому первый месяц — без предоплаты за ведение. Только бюджет на рекламу — и он идёт напрямую в Яндекс, не мне.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>Когда будут результаты?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Честно: первые 2 недели — сбор данных. Реальная картина — через месяц. Кто обещает клиентов за 3 дня — врёт.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>Я ничего не понимаю в рекламе, это проблема?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Наоборот. Объясню всё на пальцах. Без «семантического ядра», «минус-слов» и другого птичьего языка — только понятные слова и цифры.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>У меня маленький бюджет, возьмётесь?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Смотря что значит маленький. Напишите — обсудим. Я не берусь за проекты где заранее вижу, что не смогу дать результат.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>Вы работаете с моей нишей?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>За 5 лет я работал с: строительством, медициной, ecommerce, юристами, автосервисами, образованием и ещё десятками ниш. Скажите свою — скорее всего опыт уже есть.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="write-roman" class="section contact-section">
+    <div class="container">
+      <h2 class="section-title reveal-up">Давайте поговорим</h2>
+      <h3 class="section-subtitle reveal-up">Без давления, без скриптов продаж</h3>
+
+      <div class="contact-content reveal-up">
+        <p>Расскажите про ваш бизнес — я скажу честно, смогу помочь или нет.</p>
+        <p>Иногда говорю «не берусь». Но если берусь — делаю результат.</p>
+
+        <form class="contact-form" action="https://formspree.io/f/xpwzqkjv" method="POST">
+          <input type="text" name="name" placeholder="Ваше имя" required>
+          <input type="email" name="email" placeholder="Ваша почта" required>
+          <textarea name="message" placeholder="Расскажите о вашем бизнесе" rows="5" required></textarea>
+          <button type="submit" class="btn btn-primary">💬 Написать Роману</button>
+        </form>
+
+        <p class="contact-note">Отвечаю обычно в течение часа в рабочее время</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span>Я</span>
+          <span>Директ</span>
+          <span>Про</span>
+        </div>
+        <p>© 2025 ЯДиректПро — Роман. Яндекс Директ под ключ.<br>Делаю рекламу, которая работает.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
