@@ -1,325 +1,201 @@
-// ================ ПОРТФОЛИО ДАННЫЕ ================
+/* ========================================
+   SCRIPT-ADDON.JS — FIRE CHARACTER & FLAME TRAILS
+   Add to your existing script.js
+======================================== */
 
-const portfolioItems = [
-    { title: 'TechBrand Pro', type: 'Реклама', duration: '30 сек' },
-    { title: 'KidVerse Мультфильм', type: 'Мультфильм', duration: '5 мин' },
-    { title: 'LuxBeauty Ролики', type: 'Социальное', duration: '15 сек' },
-    { title: 'CloudFlow Pitch', type: 'Презентация', duration: '2 мин' },
-    { title: 'FreshLife Launch', type: 'Реклама', duration: '30 сек' },
-    { title: 'DataMastery Курс', type: 'Обучающее', duration: '3-5 мин' },
-    { title: 'Fashion Week Video', type: 'Реклама', duration: '60 сек' },
-    { title: 'AI Character Animation', type: 'Мультфильм', duration: '4 мин' },
-];
+// ─── 1. FIRE CHARACTER CANVAS DRAWING ──────────────────────────────
+const fireCharacterCanvas = document.getElementById('fire-character-canvas');
+if (fireCharacterCanvas) {
+  const ctx = fireCharacterCanvas.getContext('2d');
+  let animationTime = 0;
 
-// ================ ИНИЦИАЛИЗАЦИЯ ================
+  function drawFireCharacter() {
+    const w = fireCharacterCanvas.width;
+    const h = fireCharacterCanvas.height;
 
-document.addEventListener('DOMContentLoaded', () => {
-    initCarousel();
-    initCursorFollower();
-    initParticles();
-    initFormSubmit();
-    setupScrollAnimations();
-});
+    ctx.clearRect(0, 0, w, h);
 
-// ================ CAROUSEL ПОРТФОЛИО ================
+    // ─── Head / Helmet ───
+    const headX = w / 2;
+    const headY = h * 0.15;
+    const headRadius = 50;
 
-function initCarousel() {
-    const carousel = document.getElementById('carousel');
-    
-    // Клонируем элементы для бесконечного скролла
-    portfolioItems.forEach((item, index) => {
-        const itemEl = createPortfolioItem(item);
-        carousel.appendChild(itemEl);
-    });
+    // Helmet (черный)
+    ctx.fillStyle = '#1a1a1a';
+    ctx.beginPath();
+    ctx.arc(headX, headY, headRadius, 0, Math.PI * 2);
+    ctx.fill();
 
-    // Добавляем клоны в начало для плавного цикла
-    portfolioItems.forEach((item, index) => {
-        const itemEl = createPortfolioItem(item);
-        carousel.appendChild(itemEl.cloneNode(true));
-    });
+    // Helmet outline
+    ctx.strokeStyle = 'rgba(255, 92, 0, 0.3)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // ─── FLAME ON HEAD ───
+    drawFlamesOnHead(headX, headY, headRadius);
+
+    // ─── Body ───
+    const bodyX = w / 2;
+    const bodyY = h * 0.4;
+
+    // Jacket (черный пиджак)
+    ctx.fillStyle = '#0d0d0d';
+    ctx.fillRect(bodyX - 60, bodyY - 40, 120, 100);
+
+    // Shirt (белая рубашка)
+    ctx.fillStyle = '#e8e8e8';
+    ctx.fillRect(bodyX - 35, bodyY - 10, 70, 50);
+
+    // Tie (галстук оранжевый)
+    ctx.fillStyle = '#FF5C00';
+    ctx.fillRect(bodyX - 8, bodyY - 25, 16, 40);
+
+    // ─── FLAMES ON SHOULDERS ───
+    drawShoulderFlames(bodyX - 65, bodyY - 30);  // Left shoulder
+    drawShoulderFlames(bodyX + 65, bodyY - 30, true); // Right shoulder
+
+    animationTime++;
+    requestAnimationFrame(drawFireCharacter);
+  }
+
+  function drawFlamesOnHead(cx, cy, radius) {
+    const flameCount = 5;
+    const baseHeight = 100;
+
+    for (let i = 0; i < flameCount; i++) {
+      const angle = (i / flameCount) * Math.PI - Math.PI / 2;
+      const startX = cx + Math.cos(angle) * radius;
+      const startY = cy - Math.sin(angle) * radius - 20;
+
+      const wave = Math.sin(animationTime * 0.08 + i * 0.5) * 20;
+      const wave2 = Math.cos(animationTime * 0.06 + i * 0.5) * 15;
+
+      const gradient = ctx.createLinearGradient(startX, startY, startX + wave, startY - baseHeight);
+      gradient.addColorStop(0, 'rgba(255, 200, 0, 0.9)');
+      gradient.addColorStop(0.4, 'rgba(255, 100, 0, 0.7)');
+      gradient.addColorStop(1, 'rgba(255, 50, 0, 0)');
+
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.moveTo(startX - 12, startY);
+      ctx.quadraticCurveTo(startX - 20 + wave, startY - 50 + wave2, startX - 10, startY - baseHeight);
+      ctx.quadraticCurveTo(startX + 20 + wave, startY - 50 + wave2, startX + 12, startY);
+      ctx.fill();
+
+      // Glow
+      ctx.shadowColor = 'rgba(255, 92, 0, 0.6)';
+      ctx.shadowBlur = 15;
+      ctx.strokeStyle = 'rgba(255, 140, 0, 0.4)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.shadowColor = 'transparent';
+    }
+  }
+
+  function drawShoulderFlames(shoulderX, shoulderY, isRight = false) {
+    const direction = isRight ? 1 : -1;
+    const flameCount = 3;
+    const baseHeight = 60;
+
+    for (let i = 0; i < flameCount; i++) {
+      const yOffset = i * 15;
+      const wave = Math.sin(animationTime * 0.1 + i * 0.3) * 12;
+      const wave2 = Math.cos(animationTime * 0.07 + i * 0.3) * 8;
+
+      const gradient = ctx.createLinearGradient(
+        shoulderX,
+        shoulderY + yOffset,
+        shoulderX + direction * 35,
+        shoulderY + yOffset - baseHeight
+      );
+      gradient.addColorStop(0, 'rgba(255, 180, 0, 0.8)');
+      gradient.addColorStop(0.5, 'rgba(255, 80, 0, 0.6)');
+      gradient.addColorStop(1, 'rgba(255, 30, 0, 0)');
+
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.moveTo(shoulderX, shoulderY + yOffset);
+      ctx.quadraticCurveTo(
+        shoulderX + direction * (18 + wave),
+        shoulderY + yOffset - 30 + wave2,
+        shoulderX + direction * (28 + wave / 2),
+        shoulderY + yOffset - baseHeight
+      );
+      ctx.quadraticCurveTo(
+        shoulderX + direction * (12 + wave),
+        shoulderY + yOffset - 25 + wave2,
+        shoulderX,
+        shoulderY + yOffset
+      );
+      ctx.fill();
+    }
+  }
+
+  // Start animation
+  drawFireCharacter();
 }
 
-function createPortfolioItem(item) {
-    const div = document.createElement('div');
-    div.className = 'portfolio-item';
-    div.innerHTML = `
-        <div class="portfolio-item-title">${item.title}</div>
-        <div class="portfolio-item-type">${item.type} • ${item.duration}</div>
-    `;
-    return div;
-}
+// ─── 2. FLAME TRAILS ANIMATION (спускаются при скроле) ──────────────
+const flameTrails = document.getElementById('flame-trails');
+const flamePaths = document.querySelectorAll('.flame-path');
+let flamesActivated = false;
 
-function moveCarousel(direction) {
-    const carousel = document.getElementById('carousel');
-    const itemWidth = 200 + 24; // width + gap
-    carousel.style.animation = 'none';
-    carousel.offsetHeight; // trigger reflow
-    
-    const currentTransform = getComputedStyle(carousel).transform;
-    const currentValue = currentTransform === 'none' ? 0 : parseInt(currentTransform.split('(')[1]);
-    
-    carousel.style.transform = `translateX(${currentValue + direction * itemWidth}px)`;
-}
+function activateFlameTrails() {
+  if (flamesActivated) return;
+  flamesActivated = true;
 
-// ================ CURSOR FOLLOWER ================
+  flameTrails.classList.add('active');
 
-function initCursorFollower() {
-    const follower = document.querySelector('.cursor-follower');
-    let mouseX = 0;
-    let mouseY = 0;
-    let followerX = 0;
-    let followerY = 0;
+  flamePaths.forEach((path, index) => {
+    const length = path.getTotalLength();
+    path.style.strokeDasharray = length;
+    path.style.strokeDashoffset = length;
 
-    document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        follower.classList.add('active');
-    });
+    // Animate stroke drawing
+    let start = performance.now();
+    function animate(now) {
+      const progress = Math.min((now - start) / 2000, 1);
+      path.style.strokeDashoffset = length * (1 - progress);
 
-    function animate() {
-        followerX += (mouseX - followerX) * 0.2;
-        followerY += (mouseY - followerY) * 0.2;
-
-        follower.style.left = followerX - 10 + 'px';
-        follower.style.top = followerY - 10 + 'px';
-
+      if (progress < 1) {
         requestAnimationFrame(animate);
+      }
     }
-
-    animate();
+    setTimeout(() => requestAnimationFrame(animate), index * 200);
+  });
 }
 
-// ================ ЧАСТИЦЫ ================
+// Trigger flame trails when scrolling to problems section
+const problemsSection = document.getElementById('problems');
+if (problemsSection) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        activateFlameTrails();
+      }
+    });
+  }, { threshold: 0.3 });
 
-function initParticles() {
-    const particlesContainer = document.querySelector('.particles');
-    const particleCount = 50;
-
-    for (let i = 0; i < particleCount; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-        
-        const size = Math.random() * 2 + 1;
-        const x = Math.random() * window.innerWidth;
-        const y = Math.random() * window.innerHeight;
-        const duration = Math.random() * 3 + 2;
-        const delay = Math.random() * 2;
-
-        particle.style.width = size + 'px';
-        particle.style.height = size + 'px';
-        particle.style.left = x + 'px';
-        particle.style.top = y + 'px';
-        particle.style.animation = `float ${duration}s infinite ease-in-out`;
-        particle.style.animationDelay = delay + 's';
-
-        particlesContainer.appendChild(particle);
-    }
-
-    // Добавляем keyframes для анимации частиц
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0px) translateX(0px);
-                opacity: 0.5;
-            }
-            50% {
-                transform: translateY(-20px) translateX(20px);
-                opacity: 1;
-            }
-        }
-    `;
-    document.head.appendChild(style);
+  observer.observe(problemsSection);
 }
 
-// ================ ФОРМА ================
+// ─── 3. FIRE CARDS REVEAL ANIMATION ──────────────────────────────────
+const fireCards = document.querySelectorAll('.fire-card');
 
-function initFormSubmit() {
-    const form = document.getElementById('contactForm');
-    
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        // Получаем данные
-        const formData = new FormData(form);
-        const name = form.querySelector('input[type="text"]').value;
-        const email = form.querySelector('input[type="email"]').value;
-        const message = form.querySelector('textarea').value;
-
-        // Показываем успешное сообщение
-        const btn = form.querySelector('button');
-        const originalText = btn.textContent;
-        btn.textContent = '✓ Отправлено!';
-        btn.style.background = 'rgba(0, 217, 255, 0.3)';
-
-        // Очищаем форму
-        form.reset();
-
-        // Возвращаем исходное состояние кнопки через 3 секунды
+fireCards.forEach((card, index) => {
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
         setTimeout(() => {
-            btn.textContent = originalText;
-            btn.style.background = '';
-        }, 3000);
-
-        // Здесь можно добавить отправку на сервер
-        console.log('Form submitted:', { name, email, message });
+          entry.target.classList.add('revealed');
+        }, index * 150);
+        cardObserver.unobserve(entry.target);
+      }
     });
-}
+  }, { threshold: 0.2 });
 
-// ================ SCROLL ANIMATIONS ================
-
-function setupScrollAnimations() {
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.animation = 'fade-in-up 0.8s ease forwards';
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    // Наблюдаем за элементами которые должны загружаться при скролле
-    document.querySelectorAll('.service-card, .case-card, .process-step, .offer-item').forEach(el => {
-        observer.observe(el);
-    });
-}
-
-// ================ SMOOTH SCROLL ================
-
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
+  cardObserver.observe(card);
 });
 
-// ================ ПАРЛЛАКС ЭФФЕКТ ================
+console.log('🔥 Fire Character & Flame Trails Activated!');
 
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const starsBg = document.querySelector('.stars-bg');
-    
-    if (starsBg) {
-        starsBg.style.backgroundPosition = `${scrolled * 0.5}px ${scrolled * 0.5}px`;
-    }
-});
-
-// ================ АДАПТИВНОСТЬ NAVBAR ================
-
-const navbar = document.querySelector('.navbar');
-let lastScrollTop = 0;
-
-window.addEventListener('scroll', () => {
-    let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    
-    if (scrollTop > 100) {
-        navbar.style.boxShadow = '0 0 20px rgba(0, 217, 255, 0.2)';
-    } else {
-        navbar.style.boxShadow = 'none';
-    }
-    
-    lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
-});
-
-// ================ ОПТИМИЗАЦИЯ ПРОИЗВОДИТЕЛЬНОСТИ ================
-
-// Используем requestAnimationFrame для плавных анимаций
-let ticking = false;
-
-function updateOnScroll() {
-    ticking = false;
-}
-
-window.addEventListener('scroll', () => {
-    if (!ticking) {
-        window.requestAnimationFrame(updateOnScroll);
-        ticking = true;
-    }
-}, { passive: true });
-
-// Кэширование DOM элементов
-const domCache = {
-    carousel: document.getElementById('carousel'),
-    contactForm: document.getElementById('contactForm'),
-    cursorFollower: document.querySelector('.cursor-follower'),
-};
-
-// ================ ДОПОЛНИТЕЛЬНЫЕ АНИМАЦИИ ================
-
-// Добавляем класс при наведении на интерактивные элементы
-document.querySelectorAll('.btn, .service-card, .case-card').forEach(el => {
-    el.addEventListener('mouseenter', function() {
-        this.style.cursor = 'pointer';
-    });
-});
-
-// Плавная загрузка страницы
-window.addEventListener('load', () => {
-    document.body.style.opacity = '1';
-});
-
-document.body.style.opacity = '0';
-document.body.style.transition = 'opacity 0.5s ease';
-document.addEventListener('DOMContentLoaded', () => {
-    document.body.style.opacity = '1';
-});
-
-// ================ COUNTER ANIMATION ДЛЯ ЧИСЕЛ ================
-
-function animateCounter(element, target, duration = 2000) {
-    const start = 0;
-    const increment = target / (duration / 16);
-    let current = start;
-
-    const timer = setInterval(() => {
-        current += increment;
-        if (current >= target) {
-            element.textContent = target.toLocaleString();
-            clearInterval(timer);
-        } else {
-            element.textContent = Math.floor(current).toLocaleString();
-        }
-    }, 16);
-}
-
-// ================ ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ================
-
-// Функция для получения случайного цвета из палитры
-function getRandomNeonColor() {
-    const colors = [
-        'rgba(0, 217, 255, 0.5)',
-        'rgba(255, 0, 110, 0.5)',
-        'rgba(131, 56, 236, 0.5)',
-        'rgba(255, 190, 11, 0.5)'
-    ];
-    return colors[Math.floor(Math.random() * colors.length)];
-}
-
-// Функция для проверки мобильного устройства
-function isMobile() {
-    return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-}
-
-// Отключаем тяжёлые анимации на мобилке для производительности
-if (isMobile()) {
-    document.documentElement.style.setProperty('--animation-duration', '0.1s');
-}
-
-// ================ ЗАГРУЗКА ШРИФТОВ ================
-
-// Оптимизируем загрузку шрифтов
-const fontLinks = document.createElement('link');
-fontLinks.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap';
-fontLinks.rel = 'stylesheet';
-document.head.appendChild(fontLinks);
